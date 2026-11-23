@@ -1,5 +1,5 @@
-// Modo sin internet del Atlas de Medicina. Versión 202611201504
-const V='atlas-202611201504', MODELS='atlas-modelos-1', EXT='atlas-externos-1';
+// Modo sin internet del Atlas de Medicina. Versión 202611231318
+const V='atlas-202611231318', MODELS='atlas-modelos-1', EXT='atlas-externos-1';
 const CORE=['./','index.html','config.js','manifest.webmanifest','vendor/three.min.js','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==MODELS&&k!==EXT).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
