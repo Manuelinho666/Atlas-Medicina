@@ -1,6 +1,0 @@
-ATLAS DE MEDICINA UNAL - app instalable
-
-Abre GUIA.html para ver, paso a paso, cómo publicarla gratis en GitHub Pages
-e instalarla en tu iPhone.
-
-No cambies los nombres de los archivos ni de las carpetas.
