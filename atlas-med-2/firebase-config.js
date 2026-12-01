@@ -1,11 +1,9 @@
-// Pega aquí la configuración de tu proyecto de Firebase para activar las cuentas y la nube.
-// La encuentras en Firebase > Configuración del proyecto > Tus apps > Configuración del SDK.
-// Si la dejas vacía, la app funciona completa en modo invitado (guardado en el dispositivo).
 window.FIREBASE_CONFIG = {
-  // apiKey: "...",
-  // authDomain: "...",
-  // projectId: "...",
-  // storageBucket: "...",
-  // messagingSenderId: "...",
-  // appId: "..."
+  apiKey: "AIzaSyCo-Qq8SLZuLVbSs4pQ2Nm8R5EbPmbPYKc",
+  authDomain: "atlas-med-6328b.firebaseapp.com",
+  projectId: "atlas-med-6328b",
+  storageBucket: "atlas-med-6328b.firebasestorage.app",
+  messagingSenderId: "140198753816",
+  appId: "1:140198753816:web:36bcbc3a29d0dae0f7b56d",
+  measurementId: "G-NFN8BB2D76"
 };
