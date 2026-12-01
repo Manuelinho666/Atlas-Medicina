@@ -1,0 +1,55 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía Atlas Med 2.0</title>
+<style>body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:780px;margin:0 auto;padding:24px;color:#0b1020}h1{font-size:2rem;line-height:1.1}h2{margin-top:2em;padding-top:1em;border-top:1px solid #e5e8f1}code,pre{background:#f0f2f8;border-radius:8px}code{padding:2px 6px}pre{padding:14px;overflow:auto;font-size:.88rem}li{margin:.45em 0}.n{background:#fef4e2;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:8px}.ok{background:#e3f7ea;border-left:4px solid #16a34a;padding:10px 14px;border-radius:8px}</style></head><body>
+<h1>Atlas Med 2.0: cómo publicarla y activar las cuentas</h1>
+<p>Esta carpeta es la app nueva ya compilada. Funciona apenas la subes, en modo invitado. Las cuentas con perfil y guardado en la nube se activan cuando configuras Firebase (gratis).</p>
+
+<h2>1. Reemplazar la app en GitHub</h2>
+<ol><li>Entra a tu repositorio <code>atlas-medicina</code> en github.com.</li>
+<li>Borra los archivos viejos o, más fácil, crea un repositorio nuevo (por ejemplo <code>atlas-med</code>) y actívale GitHub Pages igual que antes: <b>Settings → Pages → Deploy from a branch → main → / (root) → Save</b>.</li>
+<li>Descomprime el zip, abre la carpeta, selecciona <b>todo su contenido</b> (incluida la carpeta <code>assets</code>, <code>icons</code> y <code>clasico</code>) y arrástralo a <b>uploading an existing file</b>. Toca <b>Commit changes</b>.</li>
+<li>En un par de minutos abre <code>https://tuusuario.github.io/NOMBRE-DEL-REPO/</code>. En el iPhone: Safari → Compartir → Agregar a pantalla de inicio.</li></ol>
+<p class="ok">Tu progreso de la versión anterior no se pierde: en la app nueva ve a <b>Perfil → Traer mi progreso de la versión anterior</b> (si usas el mismo repositorio y dispositivo), o descarga la copia desde la versión anterior y usa <b>Perfil → Importar copia</b>.</p>
+
+<h2>2. Crear el proyecto de Firebase (10 minutos, gratis)</h2>
+<ol><li>Entra a <b>console.firebase.google.com</b> con tu cuenta de Google y toca <b>Crear un proyecto</b>. Ponle de nombre <code>atlas-med</code>. Google Analytics es opcional.</li>
+<li>En la página del proyecto, toca el ícono <b>&lt;/&gt;</b> (Web) para agregar una app. Ponle un nombre y toca <b>Registrar app</b>. No marques Firebase Hosting.</li>
+<li>Copia el bloque <code>firebaseConfig</code> que aparece (apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId). Estos datos no son secretos; la seguridad la dan las reglas del paso 4.</li></ol>
+
+<h2>3. Activar el inicio de sesión</h2>
+<ol><li>En el menú, entra a <b>Authentication → Comenzar</b>.</li>
+<li>En <b>Sign-in method</b> activa <b>Correo electrónico/contraseña</b> y <b>Google</b> (en Google elige tu correo de soporte y guarda).</li>
+<li>En <b>Authentication → Configuración → Dominios autorizados</b> toca <b>Agregar dominio</b> y escribe <code>tuusuario.github.io</code> (sin https ni el nombre del repositorio).</li></ol>
+
+<h2>4. Crear la base de datos y sus reglas</h2>
+<ol><li>Entra a <b>Firestore Database → Crear base de datos</b>. Elige la ubicación más cercana (por ejemplo una de Estados Unidos o <code>southamerica-east1</code>) e inicia en <b>modo de producción</b>.</li>
+<li>En la pestaña <b>Reglas</b>, borra lo que haya, pega esto y toca <b>Publicar</b>:</li></ol>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre>
+<p>Con estas reglas cada persona solo puede leer y escribir su propio progreso. Nadie, ni siquiera otro usuario de la app, puede ver los datos de otro.</p>
+
+<h2>5. Conectar la app con Firebase</h2>
+<ol><li>En tu repositorio de GitHub abre el archivo <code>firebase-config.js</code> y toca el lápiz para editarlo.</li>
+<li>Reemplaza su contenido por tu configuración, así:</li></ol>
+<pre>window.FIREBASE_CONFIG = {
+  apiKey: "PEGA-AQUÍ",
+  authDomain: "atlas-med-xxxx.firebaseapp.com",
+  projectId: "atlas-med-xxxx",
+  storageBucket: "atlas-med-xxxx.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:xxxxxxxx"
+};</pre>
+<ol start="3"><li>Toca <b>Commit changes</b>. Al abrir la app aparecerán los botones de Google y correo. Si ya habías entrado como invitado, ve a <b>Perfil → Crear cuenta o iniciar sesión</b>: tu progreso de invitado pasa a la cuenta.</li></ol>
+<p class="n">En el iPhone, con la app instalada en la pantalla de inicio, el inicio con Google a veces abre una ventana aparte o no regresa bien a la app. El inicio con correo y contraseña funciona siempre. Si te pasa, crea la cuenta con correo.</p>
+
+<h2>Lo que cuesta</h2>
+<p>Nada, dentro del plan gratuito de Firebase (Spark): permite miles de usuarios y decenas de miles de lecturas y escrituras al día, más que suficiente para ti y tu curso.</p>
+
+<h2>Créditos</h2>
+<p>Modelos 3D: BodyParts3D (© The Database Center for Life Science), Human Reference Atlas (HuBMAP) y Z-Anatomy. Licencias CC BY 4.0 y CC BY-SA 4.0.</p>
+</body></html>
