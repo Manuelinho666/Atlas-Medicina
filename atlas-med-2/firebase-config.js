@@ -1,3 +1,4 @@
+// Configuración de Firebase del proyecto atlas-med-6328b.
 window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyCo-Qq8SLZuLVbSs4pQ2Nm8R5EbPmbPYKc",
   authDomain: "atlas-med-6328b.firebaseapp.com",
