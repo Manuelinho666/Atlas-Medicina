@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía Atlas Med 2.0</title>
+<style>body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:780px;margin:0 auto;padding:24px;color:#0b1020}h1{font-size:2rem;line-height:1.1}h2{margin-top:2em;padding-top:1em;border-top:1px solid #e5e8f1}code,pre{background:#f0f2f8;border-radius:8px}code{padding:2px 6px}pre{padding:14px;overflow:auto;font-size:.88rem}li{margin:.45em 0}.n{background:#fef4e2;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:8px}.ok{background:#e3f7ea;border-left:4px solid #16a34a;padding:10px 14px;border-radius:8px}</style></head><body>
+<h1>Atlas Med 2.0: publicar y activar las cuentas</h1>
+<p>Esta carpeta es la app ya compilada y trae tu configuración de Firebase (proyecto <code>atlas-med-6328b</code>).</p>
+<h2>1. Subir a GitHub</h2>
+<ol><li>Descomprime el zip, abre la carpeta y selecciona <b>todo su contenido</b>.</li>
+<li>En tu repositorio, toca <b>Add file → Upload files</b>, arrastra todo y toca <b>Commit changes</b>.</li>
+<li>Si el repositorio es nuevo: <b>Settings → Pages → Deploy from a branch → main → / (root) → Save</b>.</li></ol>
+<h2>2. Firebase (una sola vez)</h2>
+<ol><li><b>Authentication → Sign-in method:</b> activa Correo electrónico/contraseña y Google.</li>
+<li><b>Authentication → Configuración → Dominios autorizados:</b> agrega <code>tuusuario.github.io</code> (termina en .io, sin https ni el nombre del repositorio).</li>
+<li><b>Firestore Database → Reglas:</b> pega esto y toca Publicar:</li></ol>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre>
+<p>Cada persona solo puede leer y escribir su propio progreso, sus notas y sus parciales.</p>
+<p class="n">En el iPhone, con la app instalada como ícono, el inicio con Google a veces no regresa bien a la app. El inicio con correo y contraseña funciona siempre.</p>
+<h2>3. Tu progreso anterior</h2>
+<p>En la app: <b>Perfil → Traer mi progreso de la versión anterior</b>, o <b>Importar copia</b> con el archivo que descargaste de la versión anterior.</p>
+<h2>Créditos</h2><p>Modelos 3D: BodyParts3D (© DBCLS), Human Reference Atlas (HuBMAP) y Z-Anatomy. Licencias CC BY 4.0 y CC BY-SA 4.0.</p>
+</body></html>
